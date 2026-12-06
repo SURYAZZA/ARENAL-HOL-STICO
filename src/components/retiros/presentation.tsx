@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { RETREAT_NAME, retreatAbout, retreatFacts, ui } from '@/data/retreat';
 import { useLang } from '@/lib/i18n';
 import { OverviewDialog } from '@/components/retiros/overview-dialog';
@@ -11,6 +11,27 @@ export function RetreatPresentation() {
   const { lang } = useLang();
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
+  const block = useRef<HTMLElement>(null);
+
+  // El bloque del retiro entra como los servicios: foto desde la izquierda y texto desde la derecha,
+  // con desvanecido, al llegar a la pantalla. Una sola vez.
+  useEffect(() => {
+    const node = block.current;
+    if (!node) return;
+    const show = () => node.classList.add('is-in');
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      show();
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        show();
+        observer.disconnect();
+      }
+    }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <main className="retreats-page">
@@ -24,7 +45,7 @@ export function RetreatPresentation() {
         </div>
       </section>
 
-      <section className="retreat-one">
+      <section className="retreat-one" ref={block}>
         <img src="/img/retiro-meditacion.webp" alt="" loading="lazy" />
         <div>
           <p className="eyebrow">{ui.sectionEyebrow[lang]}</p>
