@@ -63,6 +63,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
 			<head>
 				<meta charSet="utf-8" />
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
+				{/* Marca que el navegador ejecuta JavaScript antes de pintar: permite ocultar lo que
+				    luego aparece con animación sin que se vea un parpadeo. Sin JavaScript todo queda visible. */}
+				<script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
 				<Meta />
 				<Links />
 			</head>

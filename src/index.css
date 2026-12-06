@@ -524,3 +524,13 @@ dd { margin: 0.15rem 0 0; }
   .hero .hero-copy { animation: none; }
   .about-coin-inner { transition: none; }
 }
+
+/* Servicios: cada bloque entra deslizándose y desvaneciéndose al llegar a la pantalla.
+   Solo se oculta si hay JavaScript (clase .js en <html>); sin él, todo se ve desde el principio. */
+.js .services-page ol > li { opacity: 0; transform: translateX(72px); transition: opacity 0.9s ease, transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1); will-change: opacity, transform; }
+.js .services-page ol > li:nth-child(even) { transform: translateX(-72px); }
+.js .services-page ol > li.is-in { opacity: 1; transform: none; }
+.services-page { overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) {
+  .js .services-page ol > li, .js .services-page ol > li:nth-child(even) { opacity: 1; transform: none; transition: none; }
+}
