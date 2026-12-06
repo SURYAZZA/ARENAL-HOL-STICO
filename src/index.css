@@ -259,8 +259,15 @@ dd { margin: 0.15rem 0 0; }
 .about-head p:last-child { color: #4d5840; font-size: 1.1rem; line-height: 1.6; margin: 0; }
 .about-team { list-style: none; margin: 0; padding: 0; position: relative; display: flex; flex-wrap: nowrap; justify-content: center; align-items: flex-start; gap: clamp(0.9rem, 4vw, 3.5rem); }
 .about-team li { flex: 0 1 clamp(92px, 24vw, 280px); text-align: center; outline: none; cursor: default; }
-.about-team img { width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; border-radius: 50%; border: 5px solid #faf8f1; box-shadow: 0 0 0 2px #8aa04a, 0 18px 40px rgba(42, 51, 32, 0.18); transition: box-shadow 0.25s; }
-.about-team li:hover img, .about-team li:focus-within img { box-shadow: 0 0 0 3px #617e20, 0 22px 46px rgba(42, 51, 32, 0.26); }
+/* Cada círculo es una moneda de dos caras: el sello (al cargar) y la foto (tras girar). */
+.about-coin { aspect-ratio: 1 / 1; perspective: 1100px; border-radius: 50%; box-shadow: 0 0 0 2px #8aa04a, 0 18px 40px rgba(42, 51, 32, 0.18); transition: box-shadow 0.25s; }
+.about-coin-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 1.25s cubic-bezier(0.6, 0, 0.25, 1) 0.15s; }
+.about-team.is-revealed .about-coin-inner { transform: rotateY(180deg); }
+.about-coin-face { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; border: 5px solid #faf8f1; box-sizing: border-box; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.about-coin-seal { display: grid; place-items: center; background: radial-gradient(circle at 50% 38%, #4b5f31 0%, #344326 58%, #26321b 100%); }
+.about-coin-seal img { width: 78%; height: auto; }
+.about-coin-photo { object-fit: cover; transform: rotateY(180deg); }
+.about-team li:hover .about-coin, .about-team li:focus-within .about-coin { box-shadow: 0 0 0 3px #617e20, 0 22px 46px rgba(42, 51, 32, 0.26); }
 .about-team h3 { margin: 1rem 0 0; font-size: clamp(0.95rem, 1.8vw, 1.4rem); line-height: 1.2; }
 .about-team li { position: relative; }
 .about-bio { position: absolute; left: 50%; top: 100%; z-index: 20; width: min(26rem, 80vw); margin: 0.9rem 0 0; padding: 1.1rem 1.3rem; background: #f7f4ec; border: 1px solid #d3d8c4; border-radius: 1.4rem; box-shadow: 0 16px 40px rgba(42, 51, 32, 0.18); color: #4d5840; font-size: 1rem; line-height: 1.55; text-align: center; opacity: 0; visibility: hidden; transform: translate(-50%, 8px); transition: opacity 0.25s, transform 0.25s, visibility 0.25s; pointer-events: none; }
@@ -505,4 +512,15 @@ dd { margin: 0.15rem 0 0; }
   .hero .hero-cta::after { display: none; }
   .btn:hover, .header-cta:hover, .hero .hero-cta:hover, .cookie-actions button:hover, .ov-close:hover { transform: none; }
   .btn, .header-cta, .cookie-actions button, .lang-trigger, .ov-close, .hero .hero-cta, .hero .hero-cta::before { transition-duration: 0.01s; }
+}
+
+/* Inicio: el texto aparece poco a poco, un instante después de cargar la página. */
+.hero .hero-copy { animation: hero-copy-in 1.8s cubic-bezier(0.22, 0.61, 0.36, 1) 1.2s both; }
+@keyframes hero-copy-in {
+  from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .hero-copy { animation: none; }
+  .about-coin-inner { transition: none; }
 }
