@@ -144,6 +144,11 @@ const ui = {
     en: "Tell us if you are looking for a service for your organization, an event or a retreat. We will reply as soon as possible.",
     fr: "Dis-nous si tu cherches un service pour ton organisation, un événement ou une retraite. Nous te répondrons dès que possible.",
   },
+  'contact.alt': {
+    es: 'Rana verde posada de noche sobre una rama',
+    en: 'Green frog perched on a branch at night',
+    fr: 'Grenouille verte posée la nuit sur une branche',
+  },
   'contact.name': { es: 'Nombre', en: 'Name', fr: 'Nom' },
   'contact.email': { es: 'Correo', en: 'Email', fr: 'E-mail' },
   'contact.org': { es: 'Organización', en: 'Organization', fr: 'Organisation' },

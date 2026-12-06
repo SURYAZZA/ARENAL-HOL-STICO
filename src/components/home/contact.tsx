@@ -41,11 +41,18 @@ export function Contact() {
 
   return (
     <section className="contact" id="contacto">
-      <div>
-        <p className="eyebrow light">{t('contact.eyebrow')}</p>
-        <h2>{t('contact.title')}</h2>
-        <p>{t('contact.intro')}</p>
-      </div>
+      {/* Foto con el texto encima: título arriba a la izquierda y presentación abajo a la derecha,
+          en las zonas oscuras, para no tapar a la rana ni la rama. */}
+      <figure className="contact-photo">
+        <img src="/img/contacto-rana.webp" alt={t('contact.alt')} width={1200} height={1600} loading="lazy" />
+        <figcaption>
+          <div className="contact-photo-head">
+            <p className="eyebrow light">{t('contact.eyebrow')}</p>
+            <h2>{t('contact.title')}</h2>
+          </div>
+          <p className="contact-photo-intro">{t('contact.intro')}</p>
+        </figcaption>
+      </figure>
       {sent ? (
         <p className="status light">{t('contact.ok')}</p>
       ) : (
